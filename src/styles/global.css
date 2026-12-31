@@ -115,7 +115,7 @@ button:disabled {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 var(--sp-3);
+  padding: 0 var(--sp-2);
 }
 
 @media (min-width: 768px) {

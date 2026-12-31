@@ -1,6 +1,6 @@
 .section {
   background: var(--slate-tint);
-  padding: var(--sp-12) 0;
+  padding: var(--sp-6) 0;
 }
 
 @media (min-width: 1024px) {

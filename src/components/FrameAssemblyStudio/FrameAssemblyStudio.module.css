@@ -1,6 +1,6 @@
 .section {
   background: var(--ivory);
-  padding: var(--sp-12) 0;
+  padding: var(--sp-6) 0;
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
 }

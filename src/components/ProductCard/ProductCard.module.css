@@ -189,8 +189,15 @@
 
 @media (hover: none) {
   .quickViewBtn {
-    opacity: 0.94;
-    transform: translateY(0);
+    display: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .glare {
+    display: none;
   }
 }
 

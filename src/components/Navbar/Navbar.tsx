@@ -133,7 +133,7 @@ export function Navbar({
 
           <button
             type="button"
-            className={styles.iconBtn}
+            className={`${styles.iconBtn} ${styles.hideMobileIcon}`}
             aria-label={`Wishlist, ${wishlistCount} item${wishlistCount !== 1 ? 's' : ''}`}
             onClick={() => onNavigate({ page: 'wishlist' })}
           >
@@ -148,7 +148,7 @@ export function Navbar({
           <button
             id="open-cart-btn"
             type="button"
-            className={styles.iconBtn}
+            className={`${styles.iconBtn} ${styles.hideMobileIcon}`}
             aria-label={`Shopping bag, ${totalQty} item${totalQty !== 1 ? 's' : ''}`}
             onClick={toggleCart}
           >
