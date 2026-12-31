@@ -1,0 +1,1193 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHREE SHYAM OPTICS — 3D Browline Frame Assembly</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: background 0.55s ease;
+        }
+
+        body.studio-bright {
+            background: radial-gradient(circle at 50% 40%, #ffffff 0%, #faf9f6 52%, #efeee9 100%);
+            color: #111827;
+        }
+        body.studio-dark {
+            background: radial-gradient(circle at 50% 40%, #1e3550 0%, #0d1b2a 56%, #060e17 100%);
+            color: #f3f4f6;
+        }
+
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+        #canvas-container:active {
+            cursor: grabbing;
+        }
+
+        /* Glassmorphic Studio HUD */
+        .studio-glass {
+            background: rgba(255, 255, 255, 0.76);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 14px 42px -10px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.04);
+            transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+        }
+        body.studio-dark .studio-glass {
+            background: rgba(13, 27, 42, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 16px 46px -10px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Minimalist Scrubber */
+        input[type="range"].studio-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.14);
+            outline: none;
+            cursor: pointer;
+        }
+        body.studio-dark input[type="range"].studio-slider {
+            background: rgba(255, 255, 255, 0.18);
+        }
+        input[type="range"].studio-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #0d1b2a;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type="range"].studio-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #0d1b2a;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+        }
+
+        /* Camera Preset Chips */
+        .cam-btn {
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+        }
+        .cam-btn[data-active="true"] {
+            background: #0d1b2a; color: #ffffff;
+            box-shadow: 0 2px 8px rgba(17, 24, 39, 0.22);
+        }
+        body.studio-dark .cam-btn[data-active="true"] {
+            background: #dce5ef; color: #0d1b2a;
+            box-shadow: 0 2px 10px rgba(229, 184, 75, 0.3);
+        }
+
+        /* Hide scrollbar on mobile camera preset strip */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="studio-bright">
+    <!-- Full-Viewport 3D Studio Canvas -->
+    <div id="canvas-container" aria-label="Interactive 3D black and gold browline eyeglass frame assembly"></div>
+
+    <!-- Top Minimalist Header & Camera View Presets -->
+    <header class="fixed top-0 left-0 right-0 z-20 pointer-events-none flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-4 py-3.5 sm:px-7 sm:py-5">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3 pointer-events-auto">
+                <div class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amber-600 to-amber-300 shadow-sm"></div>
+                <div>
+                    <h1 class="text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase">SHREE SHYAM OPTICS</h1>
+                    <p class="text-[11px] opacity-55 tracking-wide">Signature Acetate &amp; Metal Browline</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Camera View Quick-Presets (inspired by reference sheet) -->
+        <nav class="pointer-events-auto studio-glass rounded-full p-1 flex items-center gap-0.5 overflow-x-auto no-scrollbar max-w-full" aria-label="Camera view presets">
+            <button type="button" class="cam-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium opacity-80 hover:opacity-100" data-cam="auto" data-active="true">Auto Orbit</button>
+            <button type="button" class="cam-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium opacity-80 hover:opacity-100" data-cam="front" data-active="false">Front</button>
+            <button type="button" class="cam-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium opacity-80 hover:opacity-100" data-cam="side" data-active="false">3/4 Side</button>
+            <button type="button" class="cam-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium opacity-80 hover:opacity-100" data-cam="top" data-active="false">Top</button>
+            <button type="button" class="cam-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium opacity-80 hover:opacity-100" data-cam="back" data-active="false">Back</button>
+            <button type="button" class="cam-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium opacity-80 hover:opacity-100" data-cam="hinge" data-active="false">Hinge Detail</button>
+            <button type="button" class="cam-btn px-2.5 py-1.5 rounded-full text-[11px] font-medium opacity-80 hover:opacity-100" data-cam="nosepad" data-active="false">Nose Pad Detail</button>
+        </nav>
+    </header>
+
+    <!-- Bottom Floating Studio HUD -->
+    <footer class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 w-[94vw] max-w-2xl">
+        <div class="studio-glass rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col gap-2.5">
+            <!-- Stage Indicator & Timeline Scrubber -->
+            <div class="flex items-center gap-3">
+                <span id="stage-label" class="text-[11px] sm:text-xs font-medium tracking-wide whitespace-nowrap min-w-[148px] sm:min-w-[185px]">
+                    01 &middot; Gold Rims &amp; Double Bridge
+                </span>
+                <div class="flex-1 flex items-center">
+                    <input id="progress-slider" type="range" min="0" max="1000" value="0" class="studio-slider" aria-label="Assembly timeline">
+                </div>
+                <span id="progress-pct" class="text-[11px] font-mono opacity-60 w-9 text-right">0%</span>
+            </div>
+
+            <!-- Playback & Studio Mode Row -->
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-current/10">
+                <div class="flex items-center gap-1.5">
+                    <button id="btn-play-pause" type="button" class="flex items-center justify-center w-9 h-9 rounded-xl bg-neutral-900 text-white hover:opacity-90 active:scale-95 transition-all shadow-sm" title="Play / Pause" aria-label="Play or Pause">
+                        <svg id="icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <rect x="6" y="5" width="4" height="14" rx="1"/>
+                            <rect x="14" y="5" width="4" height="14" rx="1"/>
+                        </svg>
+                        <svg id="icon-play" class="w-4 h-4 hidden ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5.14v14l11-7-11-7z"/>
+                        </svg>
+                    </button>
+
+                    <button id="btn-replay" type="button" class="flex items-center justify-center w-9 h-9 rounded-xl bg-current/5 hover:bg-current/10 active:scale-95 transition-all" title="Replay Assembly" aria-label="Replay Assembly">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+
+                    <button id="btn-toggle-explode" type="button" class="flex items-center gap-1.5 px-3 h-9 rounded-xl bg-current/5 hover:bg-current/10 active:scale-95 transition-all text-xs font-medium">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                        </svg>
+                        <span id="toggle-explode-text">Explode</span>
+                    </button>
+                </div>
+
+                <!-- Right: Hint & Bright/Dark Studio Toggle -->
+                <div class="flex items-center gap-2.5">
+                    <span class="hidden md:inline text-[11px] opacity-50">Drag to orbit &middot; Scroll to zoom</span>
+                    <button id="btn-studio-mode" type="button" class="flex items-center gap-1.5 px-3 h-9 rounded-xl bg-current/5 hover:bg-current/10 active:scale-95 transition-all text-xs font-medium" aria-label="Toggle Bright or Dark Studio">
+                        <svg id="icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                        </svg>
+                        <svg id="icon-sun" class="w-3.5 h-3.5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="5"/>
+                            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                        </svg>
+                        <span id="studio-mode-label">Dark Studio</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * SHREE SHYAM OPTICS — Black & Gold Browline Eyeglass 3D Self-Assembly
+         * Faithfully modeled after the reference product sheet:
+         * - Geometric navigator/aviator lens silhouette
+         * - Thick glossy jet-black acetate browlines with thin top gold rim accent
+         * - Thin polished yellow-gold lower wire rims + double gold bridge
+         * - Clear teardrop silicone nose pads on curved gold wire arms & rectangular mounts
+         * - Crystal-clear optical glass lenses with diagonal specular glint sweep
+         * - Polished gold endpieces, barrel hinges & vertically-threaded slotted gold micro-screws
+         * - Flat-profile gold temple shafts & thick glossy black curved ergonomic acetate tips
+         */
+        (function () {
+            'use strict';
+
+            // =========================================================================
+            // 1. MATH & EASING HELPERS
+            // =========================================================================
+            const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+            const lerp = (a, b, t) => a + (b - a) * t;
+            const phase = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+
+            function easeOutCubic(t) {
+                return 1 - Math.pow(1 - t, 3);
+            }
+            function easeInOutQuart(t) {
+                return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+            }
+            function easeOutBack(t, s = 0.9) {
+                const c3 = s + 1;
+                return 1 + c3 * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+            }
+
+            // =========================================================================
+            // 2. THREE.JS SCENE, RENDERER & PROCEDURAL STUDIO SOFTBOX ENVIRONMENT
+            // =========================================================================
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerHeight, 0.08, 120);
+            camera.position.set(0, 0.5, 11.2);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.18;
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            container.appendChild(renderer.domElement);
+
+            // Build procedural PMREM studio softbox environment maps for Bright & Dark modes
+            function buildStudioEnvMap(isDark) {
+                const pmrem = new THREE.PMREMGenerator(renderer);
+                pmrem.compileEquirectangularShader();
+                const envScene = new THREE.Scene();
+                envScene.background = new THREE.Color(isDark ? 0x0d1b2a : 0xf1f3f6);
+
+                const addPanel = (w, h, color, pos, rot) => {
+                    const m = new THREE.Mesh(
+                        new THREE.PlaneGeometry(w, h),
+                        new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+                    );
+                    m.position.set(...pos);
+                    m.rotation.set(...rot);
+                    envScene.add(m);
+                };
+
+                // Overhead main softbox (creates crisp specular strip on black acetate & gold)
+                addPanel(20, 10, 0xffffff, [0, 8.5, 2.5], [Math.PI / 2, 0, 0]);
+                // Front-left warm key softbox
+                addPanel(12, 12, 0xfff8eb, [-11, 2.5, 5], [0, Math.PI / 2.3, 0]);
+                // Front-right cool rim strip
+                addPanel(8, 12, 0xe8f1ff, [11, 3.0, 3], [0, -Math.PI / 2.3, 0]);
+                // High-contrast dark strip to give gold metal rich photographic depth
+                addPanel(24, 5, isDark ? 0x050608 : 0x3b404a, [0, -1.5, 10], [0, Math.PI, 0]);
+                // Floor bounce
+                addPanel(32, 32, isDark ? 0x09131e : 0xc2ccd6, [0, -7.5, 0], [-Math.PI / 2, 0, 0]);
+
+                const rt = pmrem.fromScene(envScene, 0.035);
+                pmrem.dispose();
+                return rt.texture;
+            }
+
+            const brightEnv = buildStudioEnvMap(false);
+            const darkEnv = buildStudioEnvMap(true);
+            scene.environment = brightEnv;
+
+            // Studio Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+            scene.add(ambientLight);
+
+            const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.45);
+            keyLight.position.set(5, 8, 9);
+            scene.add(keyLight);
+
+            const fillLight = new THREE.DirectionalLight(0xe4efff, 0.72);
+            fillLight.position.set(-7, 2.5, 6);
+            scene.add(fillLight);
+
+            const rimLight = new THREE.DirectionalLight(0xffffff, 1.15);
+            rimLight.position.set(0, 5, -9);
+            scene.add(rimLight);
+
+            // Animated glint light for Stage 3 lens insertion & hero gleam
+            const glintLight = new THREE.PointLight(0xfffdf5, 0, 14, 2);
+            glintLight.position.set(-4, 2, 4.5);
+            scene.add(glintLight);
+
+            // Soft contact shadow plane underneath floating frame
+            function createShadowTexture() {
+                const c = document.createElement('canvas');
+                c.width = 256;
+                c.height = 256;
+                const ctx = c.getContext('2d');
+                const g = ctx.createRadialGradient(128, 128, 14, 128, 128, 122);
+                g.addColorStop(0, 'rgba(15, 23, 42, 0.20)');
+                g.addColorStop(0.55, 'rgba(15, 23, 42, 0.07)');
+                g.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, 256, 256);
+                return new THREE.CanvasTexture(c);
+            }
+            const shadowPlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(7.8, 3.6),
+                new THREE.MeshBasicMaterial({
+                    map: createShadowTexture(),
+                    transparent: true,
+                    opacity: 0.75,
+                    depthWrite: false
+                })
+            );
+            shadowPlane.rotation.x = -Math.PI / 2;
+            shadowPlane.position.set(0, -1.35, -0.2);
+            scene.add(shadowPlane);
+
+            // =========================================================================
+            // 3. PHOTOREALISTIC MATERIALS (Matching Reference Sheet)
+            // =========================================================================
+            const materials = {
+                // Glossy Jet-Black Acetate (browline & temple tips)
+                blackAcetate: new THREE.MeshPhysicalMaterial({
+                    color: 0x090a0d,
+                    roughness: 0.08,
+                    metalness: 0.04,
+                    clearcoat: 1.0,
+                    clearcoatRoughness: 0.05,
+                    reflectivity: 0.95
+                }),
+                // Polished Warm Yellow Gold (#F2C96B / #E5B34B)
+                gold: new THREE.MeshStandardMaterial({
+                    color: 0xf2c96b,
+                    roughness: 0.13,
+                    metalness: 0.97
+                }),
+                // Slightly brighter gold for micro-screws & tiny highlights
+                goldBright: new THREE.MeshStandardMaterial({
+                    color: 0xfae094,
+                    roughness: 0.10,
+                    metalness: 0.98
+                }),
+                // Crystal-clear optical glass lenses
+                lens: new THREE.MeshPhysicalMaterial({
+                    color: 0xf4f9ff,
+                    transparent: true,
+                    opacity: 0.18,
+                    roughness: 0.02,
+                    metalness: 0.05,
+                    clearcoat: 1.0,
+                    clearcoatRoughness: 0.01,
+                    reflectivity: 0.98,
+                    depthWrite: false,
+                    side: THREE.DoubleSide
+                }),
+                // Translucent clear silicone nose pads
+                silicone: new THREE.MeshPhysicalMaterial({
+                    color: 0xf8fafc,
+                    transparent: true,
+                    opacity: 0.56,
+                    roughness: 0.14,
+                    metalness: 0.0,
+                    clearcoat: 0.9,
+                    clearcoatRoughness: 0.08
+                }),
+                // Dark slot inside screw head
+                screwSlot: new THREE.MeshBasicMaterial({ color: 0x3b2c0a })
+            };
+
+            // =========================================================================
+            // 4. EXACT GEOMETRIC NAVIGATOR / BROWLINE FRAME GEOMETRY
+            // =========================================================================
+            const rootGroup = new THREE.Group();
+            scene.add(rootGroup);
+
+            const LENS_OFFSET_X = 1.44;
+            const HINGE_X = 2.66;
+            const HINGE_Y = 0.50;
+            const HINGE_Z = -0.10;
+
+            /**
+             * Generates the exact geometric navigator-aviator lens silhouette for the right eye (side = +1)
+             * or mirrored left eye (side = -1).
+             * Coordinates are local to the lens center (0, 0):
+             *   Inner (nasal) side is at -X for right eye, Outer (temporal) side is at +X for right eye.
+             */
+            function createNavigatorShape(side, scale = 1.0) {
+                const s = new THREE.Shape();
+                // Key points for right eye (side = +1):
+                // Top-inner -> Top-outer (slightly angled flat top) -> Chamfered outer corner ->
+                // Tapered outer side -> Rounded bottom-outer -> Flat-curved bottom ->
+                // Rounded bottom-inner -> Softly angled nasal side -> back to top-inner
+                const pts = [
+                    [-0.86,  0.80], // 0: top-inner corner
+                    [ 0.62,  0.82], // 1: top-outer start of chamfer
+                    [ 1.04,  0.54], // 2: outer temporal corner
+                    [ 0.92, -0.58], // 3: lower-outer corner
+                    [ 0.56, -0.92], // 4: bottom-outer curve
+                    [-0.44, -0.90], // 5: bottom-inner curve
+                    [-0.88, -0.50], // 6: lower-nasal curve
+                    [-1.02,  0.42]  // 7: upper-nasal angle
+                ];
+
+                const P = (i) => [pts[i][0] * scale * side, pts[i][1] * scale];
+
+                // Build smooth rounded polygon using quadratic curves at each corner
+                const n = pts.length;
+                const cornerRadius = 0.24; // fraction of edge to round
+                const getPt = (idx) => {
+                    const p = P((idx + n) % n);
+                    return new THREE.Vector2(p[0], p[1]);
+                };
+
+                for (let i = 0; i < n; i++) {
+                    const prev = getPt(i - 1);
+                    const curr = getPt(i);
+                    const next = getPt(i + 1);
+
+                    // Tighter chamfer at upper-outer & upper-inner corners for crisp geometric browline
+                    const r = (i === 0 || i === 1 || i === 2 || i === 7) ? 0.19 : 0.30;
+                    const start = new THREE.Vector2().lerpVectors(curr, prev, r);
+                    const end = new THREE.Vector2().lerpVectors(curr, next, r);
+
+                    if (i === 0) {
+                        s.moveTo(start.x, start.y);
+                    } else {
+                        s.lineTo(start.x, start.y);
+                    }
+                    s.quadraticCurveTo(curr.x, curr.y, end.x, end.y);
+                }
+                s.closePath();
+
+                // Ensure counter-clockwise winding for mirrored left shape
+                if (side < 0) {
+                    const mirrored = s.getPoints(64).reverse();
+                    return new THREE.Shape(mirrored);
+                }
+                return s;
+            }
+
+            // --- COMPONENT A: Thin Polished Gold Lower Wire Rim ---
+            function buildGoldLowerRim(side) {
+                const group = new THREE.Group();
+                const shape = createNavigatorShape(side, 1.0);
+                const pts2D = shape.getPoints(72);
+
+                // Full closed thin gold wire rim (upper section tucks neatly inside the black browline cap)
+                const pts3D = pts2D.map(p => new THREE.Vector3(p.x, p.y, 0));
+                const curve = new THREE.CatmullRomCurve3(pts3D, true);
+                const tubeGeo = new THREE.TubeGeometry(curve, 96, 0.036, 14, true);
+                const rimMesh = new THREE.Mesh(tubeGeo, materials.gold);
+                group.add(rimMesh);
+
+                // Subtle gold accent strip along the very top edge of the black browline (visible in reference!)
+                const topAccentPts = [
+                    new THREE.Vector3(side * -0.92, 0.87, 0.02),
+                    new THREE.Vector3(side * -0.20, 0.90, 0.02),
+                    new THREE.Vector3(side *  0.65, 0.89, 0.02),
+                    new THREE.Vector3(side *  1.15, 0.59, 0.01)
+                ];
+                const topCurve = new THREE.CatmullRomCurve3(topAccentPts);
+                const topStripGeo = new THREE.TubeGeometry(topCurve, 28, 0.024, 10, false);
+                const topStrip = new THREE.Mesh(topStripGeo, materials.gold);
+                group.add(topStrip);
+
+                return group;
+            }
+
+            // --- COMPONENT B: Double Gold Bridge (Upper Straight Bar + Lower Arched Bridge) ---
+            function buildDoubleBridge() {
+                const group = new THREE.Group();
+
+                // 1. Sleek straight upper brow bar connecting top-inner corners
+                const topBarGeo = new THREE.CylinderGeometry(0.032, 0.032, 1.24, 16);
+                topBarGeo.rotateZ(Math.PI / 2);
+                const topBar = new THREE.Mesh(topBarGeo, materials.gold);
+                topBar.position.set(0, 0.82, 0.01);
+                group.add(topBar);
+
+                // 2. Slightly thicker gently arched lower nose bridge
+                const lowerCurve = new THREE.CatmullRomCurve3([
+                    new THREE.Vector3(-0.46, 0.44, 0.00),
+                    new THREE.Vector3(-0.22, 0.50, 0.05),
+                    new THREE.Vector3( 0.00, 0.52, 0.07),
+                    new THREE.Vector3( 0.22, 0.50, 0.05),
+                    new THREE.Vector3( 0.46, 0.44, 0.00)
+                ]);
+                const lowerBridgeGeo = new THREE.TubeGeometry(lowerCurve, 28, 0.048, 14, false);
+                const lowerBridge = new THREE.Mesh(lowerBridgeGeo, materials.gold);
+                group.add(lowerBridge);
+
+                return group;
+            }
+
+            // --- COMPONENT C: Thick Sculpted Glossy Black Acetate Browline Cap ---
+            function buildBlackBrowline(side) {
+                const group = new THREE.Group();
+
+                // Outer silhouette of the sculpted browline cap (wraps top, flares at outer lug, dips along inner nasal edge)
+                const browShape = new THREE.Shape();
+                const rawOuter = [
+                    [-1.08,  0.14], // inner nasal drop bottom-outer
+                    [-1.06,  0.46], // inner nasal upper
+                    [-0.86,  0.88], // top-inner brow corner
+                    [ 0.68,  0.90], // top-outer brow corner
+                    [ 1.22,  0.60], // flared temporal lug top
+                    [ 1.22,  0.34], // flared temporal lug outer edge
+                    [ 1.08,  0.22], // lug bottom-outer
+                    [ 0.99,  0.22], // lug bottom-inner
+                    [ 0.95,  0.48], // inner edge below temporal chamfer
+                    [ 0.56,  0.75], // underside of top bar (outer)
+                    [-0.78,  0.73], // underside of top bar (inner)
+                    [-0.95,  0.42], // inner nasal underside
+                    [-0.94,  0.14]  // inner nasal drop bottom-inner
+                ];
+
+                const pts = rawOuter.map(p => new THREE.Vector2(p[0] * side, p[1]));
+                if (side < 0) pts.reverse();
+
+                const n = pts.length;
+                for (let i = 0; i < n; i++) {
+                    const prev = pts[(i - 1 + n) % n];
+                    const curr = pts[i];
+                    const next = pts[(i + 1) % n];
+                    const start = new THREE.Vector2().lerpVectors(curr, prev, 0.22);
+                    const end = new THREE.Vector2().lerpVectors(curr, next, 0.22);
+                    if (i === 0) browShape.moveTo(start.x, start.y);
+                    else browShape.lineTo(start.x, start.y);
+                    browShape.quadraticCurveTo(curr.x, curr.y, end.x, end.y);
+                }
+                browShape.closePath();
+
+                const extrudeGeo = new THREE.ExtrudeGeometry(browShape, {
+                    depth: 0.145,
+                    bevelEnabled: true,
+                    bevelThickness: 0.028,
+                    bevelSize: 0.022,
+                    bevelSegments: 5,
+                    curveSegments: 24
+                });
+                extrudeGeo.translate(0, 0, -0.0725);
+                const browMesh = new THREE.Mesh(extrudeGeo, materials.blackAcetate);
+                group.add(browMesh);
+
+                return group;
+            }
+
+            // --- COMPONENT D: Crystal-Clear Optical Glass Lens + Specular Glint Strip ---
+            function buildLens(side) {
+                const group = new THREE.Group();
+                const shape = createNavigatorShape(side, 0.985);
+                const geo = new THREE.ExtrudeGeometry(shape, {
+                    depth: 0.026,
+                    bevelEnabled: true,
+                    bevelThickness: 0.008,
+                    bevelSize: 0.006,
+                    bevelSegments: 2,
+                    curveSegments: 36
+                });
+                geo.translate(0, 0, -0.013);
+                const lensMesh = new THREE.Mesh(geo, materials.lens);
+                group.add(lensMesh);
+
+                // Diagonal specular sheen strip for Stage 3 insertion glint & periodic hero gleam
+                const glintGeo = new THREE.PlaneGeometry(0.30, 2.2);
+                const glintMat = new THREE.MeshBasicMaterial({
+                    color: 0xffffff,
+                    transparent: true,
+                    opacity: 0.0,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false,
+                    side: THREE.DoubleSide
+                });
+                const glintStrip = new THREE.Mesh(glintGeo, glintMat);
+                glintStrip.rotation.z = -0.48;
+                glintStrip.position.z = 0.024;
+                glintStrip.name = 'glintStrip';
+                group.add(glintStrip);
+
+                return group;
+            }
+
+            // --- COMPONENT E: Gold Nose Pad Arm & Rectangular Clip Housing ---
+            function buildNosePadArm(side) {
+                const group = new THREE.Group();
+                // Curved gold wire arm extending from inner lower rim back toward nose
+                const armCurve = new THREE.CatmullRomCurve3([
+                    new THREE.Vector3(side * 0.45, 0.08, -0.02),
+                    new THREE.Vector3(side * 0.41, -0.08, -0.15),
+                    new THREE.Vector3(side * 0.30, -0.14, -0.21)
+                ]);
+                const armGeo = new THREE.TubeGeometry(armCurve, 20, 0.018, 10, false);
+                group.add(new THREE.Mesh(armGeo, materials.gold));
+
+                // Small rectangular gold clip housing (visible in "Nose Pad Detail")
+                const clipGeo = new THREE.BoxGeometry(0.068, 0.086, 0.056);
+                const clip = new THREE.Mesh(clipGeo, materials.gold);
+                clip.position.set(side * 0.29, -0.14, -0.22);
+                clip.rotation.y = side * 0.38;
+                group.add(clip);
+
+                // Tiny gold screw pin inside clip housing
+                const pinGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.072, 10);
+                pinGeo.rotateZ(Math.PI / 2);
+                const pin = new THREE.Mesh(pinGeo, materials.goldBright);
+                pin.position.set(side * 0.29, -0.14, -0.22);
+                group.add(pin);
+
+                return group;
+            }
+
+            // --- COMPONENT F: Translucent Silicone Teardrop Nose Pad ---
+            function buildNosePadSilicone(side) {
+                const group = new THREE.Group();
+                // Teardrop contour
+                const padShape = new THREE.Shape();
+                padShape.moveTo(0, 0.16);
+                padShape.bezierCurveTo(0.085, 0.15, 0.11, 0.02, 0.095, -0.09);
+                padShape.bezierCurveTo(0.08, -0.18, -0.08, -0.18, -0.095, -0.09);
+                padShape.bezierCurveTo(-0.11, 0.02, -0.085, 0.15, 0, 0.16);
+
+                const padGeo = new THREE.ExtrudeGeometry(padShape, {
+                    depth: 0.024,
+                    bevelEnabled: true,
+                    bevelThickness: 0.016,
+                    bevelSize: 0.014,
+                    bevelSegments: 4,
+                    curveSegments: 24
+                });
+                padGeo.translate(0, 0, -0.012);
+                const padMesh = new THREE.Mesh(padGeo, materials.silicone);
+
+                // Orient pad ergonomically against the bridge of the nose
+                padMesh.position.set(side * 0.25, -0.16, -0.24);
+                padMesh.rotation.y = side * 0.45;
+                padMesh.rotation.z = side * -0.14;
+                padMesh.rotation.x = 0.08;
+                group.add(padMesh);
+
+                return group;
+            }
+
+            // --- COMPONENT G: Polished Gold Endpiece & Barrel Hinge ---
+            function buildGoldHinge(side) {
+                const group = new THREE.Group();
+
+                // Gold endpiece block extending backward from the outer browline lug
+                const endpieceGeo = new THREE.BoxGeometry(0.11, 0.135, 0.22);
+                const endpiece = new THREE.Mesh(endpieceGeo, materials.gold);
+                endpiece.position.set(side * -0.02, 0, 0.06);
+                group.add(endpiece);
+
+                // Interleaved precision hinge barrels
+                const barrelGeo = new THREE.CylinderGeometry(0.042, 0.042, 0.044, 18);
+                [-0.046, 0, 0.046].forEach((yOff) => {
+                    const barrel = new THREE.Mesh(barrelGeo, materials.gold);
+                    barrel.position.set(0, yOff, -0.04);
+                    group.add(barrel);
+                });
+
+                return group;
+            }
+
+            // --- COMPONENT H: Slotted Gold Micro-Screw ---
+            function buildGoldMicroScrew() {
+                const group = new THREE.Group();
+                const shaft = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.017, 0.017, 0.16, 12),
+                    materials.goldBright
+                );
+                group.add(shaft);
+
+                const head = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.036, 0.036, 0.026, 16),
+                    materials.goldBright
+                );
+                head.position.y = 0.085;
+                group.add(head);
+
+                const slot = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.058, 0.01, 0.011),
+                    materials.screwSlot
+                );
+                slot.position.y = 0.098;
+                group.add(slot);
+
+                return group;
+            }
+
+            // --- COMPONENT I: Flat-Profile Gold Temple Shaft + Separate Glossy Black Acetate Tip ---
+            function buildTempleAssembly(side) {
+                // Pivot group is positioned at the hinge barrel axis (0, 0, 0)
+                const pivot = new THREE.Group();
+
+                // 1. Flat-profile polished gold temple shaft extending straight back
+                const shaftGroup = new THREE.Group();
+                const shaftGeo = new THREE.BoxGeometry(0.042, 0.115, 2.75);
+                const shaftMesh = new THREE.Mesh(shaftGeo, materials.gold);
+                shaftMesh.position.set(0, 0, -1.42);
+                shaftGroup.add(shaftMesh);
+
+                // Subtle beveled hinge collar on temple front
+                const collarGeo = new THREE.BoxGeometry(0.068, 0.132, 0.24);
+                const collar = new THREE.Mesh(collarGeo, materials.gold);
+                collar.position.set(0, 0, -0.14);
+                shaftGroup.add(collar);
+
+                pivot.add(shaftGroup);
+
+                // 2. Thick Glossy Black Curved Ergonomic Acetate Temple Tip (slides onto shaft end)
+                const tipGroup = new THREE.Group();
+                const tipCurve = new THREE.CatmullRomCurve3([
+                    new THREE.Vector3(0, 0, -2.65),
+                    new THREE.Vector3(side * -0.02, -0.02, -3.35),
+                    new THREE.Vector3(side * -0.08, -0.18, -3.88),
+                    new THREE.Vector3(side * -0.17, -0.58, -4.25),
+                    new THREE.Vector3(side * -0.24, -0.96, -4.40)
+                ]);
+                const tipGeo = new THREE.TubeGeometry(tipCurve, 32, 0.072, 16, false);
+                tipGeo.scale(0.66, 1.25, 1.0);
+                const tipMesh = new THREE.Mesh(tipGeo, materials.blackAcetate);
+                tipGroup.add(tipMesh);
+
+                // Rounded ergonomic paddle end cap
+                const paddleGeo = new THREE.SphereGeometry(0.095, 18, 16);
+                paddleGeo.scale(0.52, 1.25, 0.85);
+                const paddle = new THREE.Mesh(paddleGeo, materials.blackAcetate);
+                paddle.position.set(side * -0.16, -1.20, -4.42);
+                paddle.rotation.x = 0.35;
+                tipGroup.add(paddle);
+
+                pivot.add(tipGroup);
+
+                return { pivot, shaftGroup, tipGroup };
+            }
+
+            // Instantiate all frame components
+            const leftTempleObj = buildTempleAssembly(-1);
+            const rightTempleObj = buildTempleAssembly(1);
+
+            const parts = {
+                leftRim: buildGoldLowerRim(-1),
+                rightRim: buildGoldLowerRim(1),
+                doubleBridge: buildDoubleBridge(),
+                leftBrow: buildBlackBrowline(-1),
+                rightBrow: buildBlackBrowline(1),
+                leftLens: buildLens(-1),
+                rightLens: buildLens(1),
+                leftPadArm: buildNosePadArm(-1),
+                rightPadArm: buildNosePadArm(1),
+                leftPadSilicone: buildNosePadSilicone(-1),
+                rightPadSilicone: buildNosePadSilicone(1),
+                leftHinge: buildGoldHinge(-1),
+                rightHinge: buildGoldHinge(1),
+                leftScrew: buildGoldMicroScrew(),
+                rightScrew: buildGoldMicroScrew(),
+                leftTemple: leftTempleObj.pivot,
+                rightTemple: rightTempleObj.pivot,
+                leftTip: leftTempleObj.tipGroup,
+                rightTip: rightTempleObj.tipGroup
+            };
+
+            [
+                parts.leftRim, parts.rightRim, parts.doubleBridge,
+                parts.leftBrow, parts.rightBrow,
+                parts.leftLens, parts.rightLens,
+                parts.leftPadArm, parts.rightPadArm,
+                parts.leftPadSilicone, parts.rightPadSilicone,
+                parts.leftHinge, parts.rightHinge,
+                parts.leftScrew, parts.rightScrew,
+                parts.leftTemple, parts.rightTemple
+            ].forEach(obj => rootGroup.add(obj));
+
+            rootGroup.position.set(0, 0.62, 0.85);
+
+            // =========================================================================
+            // 5. CHOREOGRAPHED 7-STAGE SELF-ASSEMBLY TIMELINE
+            // =========================================================================
+            const STAGES = [
+                { max: 0.18, label: '01 · Gold Rims & Double Bridge' },
+                { max: 0.32, label: '02 · Glossy Black Browlines' },
+                { max: 0.46, label: '03 · Clear Optical Lenses' },
+                { max: 0.60, label: '04 · Nose Pads & Gold Arms' },
+                { max: 0.74, label: '05 · Hinges & Micro-Screws' },
+                { max: 0.92, label: '06 · Gold Temples & Black Tips' },
+                { max: 1.01, label: '07 · Hero Showcase' }
+            ];
+
+            function getStageLabel(t) {
+                for (const s of STAGES) {
+                    if (t <= s.max) return s.label;
+                }
+                return '07 · Hero Showcase';
+            }
+
+            function updateAssembly(t, elapsed) {
+                // --- STAGE 1: Gold Lower Rims & Double Bridge (0.00 -> 0.18) ---
+                const p1 = easeOutBack(phase(t, 0.00, 0.18), 0.75);
+                const pBridge = easeOutCubic(phase(t, 0.02, 0.17));
+
+                parts.leftRim.position.set(lerp(-3.5, -LENS_OFFSET_X, p1), lerp(-0.5, 0, p1), lerp(0.9, 0, p1));
+                parts.leftRim.rotation.set(lerp(0.22, 0, p1), lerp(-0.5, 0, p1), lerp(0.15, 0, p1));
+
+                parts.rightRim.position.set(lerp(3.5, LENS_OFFSET_X, p1), lerp(-0.5, 0, p1), lerp(0.9, 0, p1));
+                parts.rightRim.rotation.set(lerp(0.22, 0, p1), lerp(0.5, 0, p1), lerp(-0.15, 0, p1));
+
+                parts.doubleBridge.position.set(0, lerp(2.1, 0, pBridge), lerp(-1.1, 0, pBridge));
+                parts.doubleBridge.rotation.set(lerp(-0.45, 0, pBridge), 0, 0);
+
+                // --- STAGE 2: Glossy Black Browlines descend from above (0.16 -> 0.32) ---
+                const p2 = easeOutBack(phase(t, 0.16, 0.32), 0.65);
+
+                parts.leftBrow.position.set(lerp(-LENS_OFFSET_X - 0.35, -LENS_OFFSET_X, p2), lerp(2.2, 0, p2), lerp(0.3, 0, p2));
+                parts.leftBrow.rotation.set(lerp(-0.28, 0, p2), lerp(-0.18, 0, p2), 0);
+
+                parts.rightBrow.position.set(lerp(LENS_OFFSET_X + 0.35, LENS_OFFSET_X, p2), lerp(2.2, 0, p2), lerp(0.3, 0, p2));
+                parts.rightBrow.rotation.set(lerp(-0.28, 0, p2), lerp(0.18, 0, p2), 0);
+
+                // --- STAGE 3: Clear Optical Lenses slide in from front + Glint Sweep (0.30 -> 0.46) ---
+                const p3 = easeInOutQuart(phase(t, 0.30, 0.46));
+
+                parts.leftLens.position.set(lerp(-LENS_OFFSET_X - 0.4, -LENS_OFFSET_X, p3), lerp(0.18, 0, p3), lerp(3.4, 0, p3));
+                parts.leftLens.rotation.set(lerp(0.15, 0, p3), lerp(-0.3, 0, p3), 0);
+
+                parts.rightLens.position.set(lerp(LENS_OFFSET_X + 0.4, LENS_OFFSET_X, p3), lerp(0.18, 0, p3), lerp(3.4, 0, p3));
+                parts.rightLens.rotation.set(lerp(0.15, 0, p3), lerp(0.3, 0, p3), 0);
+
+                // Diagonal specular glint sweep on insertion & periodic idle gleam in Stage 7
+                const insertGlint = phase(t, 0.42, 0.54);
+                let glintPhase = -1;
+                if (insertGlint > 0 && insertGlint < 1) {
+                    glintPhase = insertGlint;
+                } else if (t >= 0.94) {
+                    const cycle = (elapsed % 4.6) / 1.35;
+                    if (cycle >= 0 && cycle <= 1) glintPhase = cycle;
+                }
+
+                [parts.leftLens, parts.rightLens].forEach(lensGrp => {
+                    const strip = lensGrp.getObjectByName('glintStrip');
+                    if (strip) {
+                        if (glintPhase >= 0) {
+                            strip.position.x = lerp(-1.15, 1.15, glintPhase);
+                            strip.material.opacity = Math.sin(glintPhase * Math.PI) * 0.46;
+                        } else {
+                            strip.material.opacity = 0;
+                        }
+                    }
+                });
+                if (glintPhase >= 0) {
+                    glintLight.position.x = lerp(-4.5, 4.5, glintPhase);
+                    glintLight.intensity = Math.sin(glintPhase * Math.PI) * 1.9;
+                } else {
+                    glintLight.intensity = 0;
+                }
+
+                // --- STAGE 4: Nose Pad Gold Arms (0.44 -> 0.54) & Silicone Pads (0.50 -> 0.60) ---
+                const p4Arm = easeOutCubic(phase(t, 0.44, 0.54));
+                const p4Pad = easeOutBack(phase(t, 0.50, 0.60), 0.7);
+
+                parts.leftPadArm.position.set(lerp(-0.9, 0, p4Arm), lerp(-1.5, 0, p4Arm), lerp(-1.2, 0, p4Arm));
+                parts.rightPadArm.position.set(lerp(0.9, 0, p4Arm), lerp(-1.5, 0, p4Arm), lerp(-1.2, 0, p4Arm));
+
+                parts.leftPadSilicone.position.set(lerp(-0.5, 0, p4Pad), lerp(-1.1, 0, p4Pad), lerp(-2.0, 0, p4Pad));
+                parts.rightPadSilicone.position.set(lerp(0.5, 0, p4Pad), lerp(-1.1, 0, p4Pad), lerp(-2.0, 0, p4Pad));
+
+                // --- STAGE 5: Gold Hinges (0.58 -> 0.68) & Spinning Micro-Screws (0.64 -> 0.74) ---
+                const p5Hinge = easeOutCubic(phase(t, 0.58, 0.68));
+                const p5Screw = easeOutCubic(phase(t, 0.64, 0.74));
+
+                parts.leftHinge.position.set(lerp(-HINGE_X - 1.6, -HINGE_X, p5Hinge), lerp(HINGE_Y + 0.25, HINGE_Y, p5Hinge), lerp(HINGE_Z - 0.7, HINGE_Z, p5Hinge));
+                parts.rightHinge.position.set(lerp(HINGE_X + 1.6, HINGE_X, p5Hinge), lerp(HINGE_Y + 0.25, HINGE_Y, p5Hinge), lerp(HINGE_Z - 0.7, HINGE_Z, p5Hinge));
+
+                // Screws thread vertically down into the hinge barrels while spinning rapidly
+                parts.leftScrew.position.set(-HINGE_X, lerp(HINGE_Y + 1.45, HINGE_Y, p5Screw), HINGE_Z - 0.04);
+                parts.leftScrew.rotation.y = (1 - p5Screw) * Math.PI * 14;
+
+                parts.rightScrew.position.set(HINGE_X, lerp(HINGE_Y + 1.45, HINGE_Y, p5Screw), HINGE_Z - 0.04);
+                parts.rightScrew.rotation.y = (1 - p5Screw) * Math.PI * 14;
+
+                // --- STAGE 6: Gold Temples glide in (0.72 -> 0.81), Black Tips slide on (0.77 -> 0.86), Swing Open (0.83 -> 0.92) ---
+                const p6Shaft = easeOutCubic(phase(t, 0.72, 0.81));
+                const p6Tip = easeOutCubic(phase(t, 0.77, 0.86));
+                const p6Swing = easeInOutQuart(phase(t, 0.83, 0.92));
+
+                parts.leftTemple.position.set(
+                    lerp(-HINGE_X - 1.8, -HINGE_X, p6Shaft),
+                    lerp(HINGE_Y - 0.35, HINGE_Y, p6Shaft),
+                    lerp(HINGE_Z - 2.2, HINGE_Z - 0.04, p6Shaft)
+                );
+                parts.leftTemple.rotation.y = lerp(1.24, 0, p6Swing);
+                // Black acetate tip slides cleanly along -Z onto the end of the gold shaft
+                parts.leftTip.position.set(0, 0, lerp(-1.85, 0, p6Tip));
+
+                parts.rightTemple.position.set(
+                    lerp(HINGE_X + 1.8, HINGE_X, p6Shaft),
+                    lerp(HINGE_Y - 0.35, HINGE_Y, p6Shaft),
+                    lerp(HINGE_Z - 2.2, HINGE_Z - 0.04, p6Shaft)
+                );
+                parts.rightTemple.rotation.y = lerp(-1.24, 0, p6Swing);
+                parts.rightTip.position.set(0, 0, lerp(-1.85, 0, p6Tip));
+
+                // --- STAGE 7: Hero Showcase Floating Hover (0.92 -> 1.00) ---
+                const hoverW = phase(t, 0.92, 1.0);
+                const hoverY = Math.sin(elapsed * 1.55) * 0.085 * hoverW;
+                rootGroup.position.y = 0.62 + hoverY;
+                rootGroup.rotation.x = Math.sin(elapsed * 1.05) * 0.032 * hoverW;
+                rootGroup.rotation.z = Math.cos(elapsed * 0.85) * 0.02 * hoverW;
+
+                const sScale = 1 - hoverY * 0.32;
+                shadowPlane.scale.set(sScale, sScale, 1);
+                shadowPlane.material.opacity = lerp(0.28, 0.72, t);
+            }
+
+            // =========================================================================
+            // 6. CAMERA PRESETS & INTERACTIVE ORBIT (Mouse & Touch)
+            // =========================================================================
+            const CAM_PRESETS = {
+                auto:    { theta: 0.30,  phi: 0.14,  radius: 11.4, lookAt: [0, 0.36, 0] },
+                front:   { theta: 0.0,   phi: 0.02,  radius: 11.4, lookAt: [0, 0.42, 0.3] },
+                side:    { theta: 0.92,  phi: 0.22,  radius: 10.2, lookAt: [0, 0.05, -0.4] },
+                top:     { theta: 0.42,  phi: 0.82,  radius: 10.4, lookAt: [0, 0.0, -0.3] },
+                back:    { theta: Math.PI, phi: 0.08, radius: 10.2, lookAt: [0, 0.05, -0.4] },
+                hinge:   { theta: 1.05,  phi: 0.22,  radius: 3.3,  lookAt: [2.55, 0.56, 0.95] },
+                nosepad: { theta: 0.32,  phi: -0.06, radius: 3.2,  lookAt: [0.0, 0.12, 0.95] }
+            };
+
+            const orbit = {
+                mode: 'auto',
+                theta: 0.35,
+                phi: 0.15,
+                radius: 11.4,
+                targetTheta: 0.35,
+                targetPhi: 0.15,
+                targetradius: 11.4,
+                lookAt: new THREE.Vector3(0, 0.36, 0),
+                targetlookAt: new THREE.Vector3(0, 0.36, 0),
+                isDragging: false,
+                lastX: 0,
+                lastY: 0
+            };
+
+            const camButtons = document.querySelectorAll('.cam-btn');
+            function setCameraPreset(key) {
+                const p = CAM_PRESETS[key];
+                if (!p) return;
+                orbit.mode = key;
+                orbit.targetTheta = p.theta;
+                orbit.targetPhi = p.phi;
+                orbit.targetRadius = (window.innerWidth < 640 && p.radius > 6) ? p.radius * 1.28 : p.radius;
+                orbit.targetLookAt.set(...p.lookAt);
+
+                camButtons.forEach(b => b.setAttribute('data-active', b.dataset.cam === key ? 'true' : 'false'));
+            }
+
+            camButtons.forEach(btn => {
+                btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+            });
+
+            function onPointerDown(x, y) {
+                orbit.isDragging = true;
+                orbit.lastX = x;
+                orbit.lastY = y;
+                if (orbit.mode === 'auto') {
+                    orbit.mode = 'manual';
+                    camButtons.forEach(b => b.setAttribute('data-active', 'false'));
+                }
+            }
+            function onPointerMove(x, y) {
+                if (!orbit.isDragging) return;
+                const dx = x - orbit.lastX;
+                const dy = y - orbit.lastY;
+                orbit.lastX = x;
+                orbit.lastY = y;
+                orbit.targetTheta -= dx * 0.0075;
+                orbit.targetPhi = clamp(orbit.targetPhi + dy * 0.006, -0.85, 1.15);
+            }
+            function onPointerUp() {
+                orbit.isDragging = false;
+            }
+
+            const domEl = renderer.domElement;
+            domEl.addEventListener('mousedown', (e) => onPointerDown(e.clientX, e.clientY));
+            window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onPointerUp);
+
+            domEl.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                orbit.targetRadius = clamp(orbit.targetRadius + e.deltaY * 0.0055, 2.4, 16.5);
+            }, { passive: false });
+
+            let lastPinch = null;
+            domEl.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+                } else if (e.touches.length === 2) {
+                    orbit.isDragging = false;
+                    lastPinch = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                }
+            }, { passive: true });
+
+            domEl.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) {
+                    onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+                } else if (e.touches.length === 2 && lastPinch !== null) {
+                    const dist = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    orbit.targetRadius = clamp(orbit.targetRadius - (dist - lastPinch) * 0.02, 2.4, 16.5);
+                    lastPinch = dist;
+                }
+            }, { passive: true });
+
+            domEl.addEventListener('touchend', () => {
+                onPointerUp();
+                lastPinch = null;
+            });
+
+            // =========================================================================
+            // 7. PLAYBACK STATE, STUDIO MODE TOGGLE & UI SYNC
+            // =========================================================================
+            const DURATION_SEC = 8.5;
+            const state = {
+                progress: 0,
+                isPlaying: true,
+                direction: 1,
+                isScrubbing: false,
+                darkStudio: false
+            };
+
+            const sliderEl = document.getElementById('progress-slider');
+            const pctEl = document.getElementById('progress-pct');
+            const stageEl = document.getElementById('stage-label');
+            const btnPlayPause = document.getElementById('btn-play-pause');
+            const iconPlay = document.getElementById('icon-play');
+            const iconPause = document.getElementById('icon-pause');
+            const btnReplay = document.getElementById('btn-replay');
+            const btnToggleExplode = document.getElementById('btn-toggle-explode');
+            const toggleExplodeText = document.getElementById('toggle-explode-text');
+            const btnStudioMode = document.getElementById('btn-studio-mode');
+            const studioModeLabel = document.getElementById('studio-mode-label');
+            const iconMoon = document.getElementById('icon-moon');
+            const iconSun = document.getElementById('icon-sun');
+
+            function syncUI() {
+                if (!state.isScrubbing) {
+                    sliderEl.value = Math.round(state.progress * 1000);
+                }
+                pctEl.textContent = `${Math.round(state.progress * 100)}%`;
+                stageEl.textContent = getStageLabel(state.progress);
+
+                iconPause.classList.toggle('hidden', !state.isPlaying);
+                iconPlay.classList.toggle('hidden', state.isPlaying);
+                toggleExplodeText.textContent = state.progress > 0.5 ? 'Explode' : 'Assemble';
+            }
+
+            btnPlayPause.addEventListener('click', () => {
+                if (!state.isPlaying && state.progress >= 1) {
+                    state.progress = 0;
+                    state.direction = 1;
+                }
+                state.isPlaying = !state.isPlaying;
+                syncUI();
+            });
+
+            btnReplay.addEventListener('click', () => {
+                state.progress = 0;
+                state.direction = 1;
+                state.isPlaying = true;
+                syncUI();
+            });
+
+            btnToggleExplode.addEventListener('click', () => {
+                state.direction = state.progress > 0.5 ? -1 : 1;
+                state.isPlaying = true;
+                syncUI();
+            });
+
+            sliderEl.addEventListener('input', (e) => {
+                state.isScrubbing = true;
+                state.isPlaying = false;
+                state.progress = parseInt(e.target.value, 10) / 1000;
+                syncUI();
+            });
+            sliderEl.addEventListener('change', () => {
+                state.isScrubbing = false;
+            });
+
+            btnStudioMode.addEventListener('click', () => {
+                state.darkStudio = !state.darkStudio;
+                document.body.classList.toggle('studio-dark', state.darkStudio);
+                document.body.classList.toggle('studio-bright', !state.darkStudio);
+                scene.environment = state.darkStudio ? darkEnv : brightEnv;
+                renderer.toneMappingExposure = state.darkStudio ? 1.28 : 1.18;
+                studioModeLabel.textContent = state.darkStudio ? 'Bright Studio' : 'Dark Studio';
+                iconMoon.classList.toggle('hidden', state.darkStudio);
+                iconSun.classList.toggle('hidden', !state.darkStudio);
+            });
+
+            function handleResize() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                camera.aspect = w / h;
+                if (orbit.mode === 'auto') {
+                    orbit.targetRadius = w < 640 ? 14.2 : 11.4;
+                }
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            }
+            window.addEventListener('resize', handleResize);
+            handleResize();
+
+            // =========================================================================
+            // 8. MAIN STUDIO ANIMATION LOOP
+            // =========================================================================
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+
+                const dt = Math.min(clock.getDelta(), 0.05);
+                const elapsed = clock.getElapsedTime();
+
+                if (state.isPlaying && !state.isScrubbing) {
+                    state.progress += (dt / DURATION_SEC) * state.direction;
+                    if (state.progress >= 1) {
+                        state.progress = 1;
+                        state.isPlaying = false;
+                    } else if (state.progress <= 0) {
+                        state.progress = 0;
+                        state.isPlaying = false;
+                    }
+                    syncUI();
+                }
+
+                // Gentle cinematic pan when in Auto Orbit mode
+                if (orbit.mode === 'auto') {
+                    orbit.targetTheta = 0.42 * Math.cos(elapsed * 0.25) - 0.12;
+                    orbit.targetPhi = 0.15 + 0.06 * Math.sin(elapsed * 0.32);
+                }
+
+                // Smooth camera damping
+                orbit.theta = lerp(orbit.theta, orbit.targetTheta, 0.075);
+                orbit.phi = lerp(orbit.phi, orbit.targetPhi, 0.075);
+                orbit.radius = lerp(orbit.radius, orbit.targetRadius, 0.075);
+                orbit.lookAt.lerp(orbit.targetLookAt, 0.08);
+
+                camera.position.x = orbit.lookAt.x + orbit.radius * Math.sin(orbit.theta) * Math.cos(orbit.phi);
+                camera.position.y = orbit.lookAt.y + orbit.radius * Math.sin(orbit.phi);
+                camera.position.z = orbit.lookAt.z + orbit.radius * Math.cos(orbit.theta) * Math.cos(orbit.phi);
+                camera.lookAt(orbit.lookAt);
+
+                updateAssembly(state.progress, elapsed);
+                renderer.render(scene, camera);
+            }
+
+            function startStudio() {
+                syncUI(); animate(); } if (document.readyState === "complete") { startStudio(); } else { window.addEventListener("load", startStudio); }
+        })();
+    </script>
+</body>
+</html>
+
+

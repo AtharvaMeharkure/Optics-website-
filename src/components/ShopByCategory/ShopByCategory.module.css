@@ -1,0 +1,226 @@
+/* ─── Editorial Bento Grid (8pt spacing & soft elevation) ──── */
+.section {
+  background: var(--ivory);
+  padding: var(--sp-5) 0 var(--sp-10);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--sp-6) 0 var(--sp-10);
+  }
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 768px) {
+  .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(264px, auto);
+    gap: var(--sp-3);
+  }
+}
+
+@media (min-width: 1080px) {
+  .bentoGrid {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-rows: 272px 272px;
+    gap: var(--sp-3);
+  }
+
+  .tilePrimary {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+  }
+
+  .tileWide {
+    grid-column: 2 / 4;
+    grid-row: 1 / 2;
+  }
+
+  .tileCompact {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+  }
+
+  .tileAccent {
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
+  }
+}
+
+.tile {
+  position: relative;
+  min-height: 296px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--slate-tint);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  align-items: flex-end;
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+@media (min-width: 1080px) {
+  .tile {
+    min-height: 0;
+  }
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.bgImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.tile:hover .bgImage {
+  transform: scale(1.05);
+}
+
+.tileScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 27, 42, 0.06) 0%,
+    rgba(13, 27, 42, 0.42) 52%,
+    rgba(13, 27, 42, 0.88) 100%
+  );
+}
+
+.tileContent {
+  position: relative;
+  z-index: 2;
+  padding: var(--sp-3);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .tileContent {
+    padding: var(--sp-4);
+  }
+}
+
+.tileIndex {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--silver-light);
+}
+
+.tileTitle {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.tileDesc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--on-navy-muted);
+  max-width: 40ch;
+}
+
+.tileCta {
+  margin-top: var(--sp-1);
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 10px var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background var(--dur-fast) var(--ease-out),
+    gap var(--dur-fast) var(--ease-out);
+}
+
+.tileCta:hover {
+  background: var(--white);
+  color: var(--navy);
+  gap: 12px;
+}
+
+/* Deep Navy Architectural Accent Bento Tile */
+.tileAccent {
+  background: linear-gradient(155deg, var(--navy) 0%, var(--navy-muted) 100%);
+  color: var(--white);
+  align-items: stretch;
+}
+
+.accentInner {
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
+.accentEyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.accentTitle {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--white);
+}
+
+.accentDesc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--on-navy-muted);
+}
+
+.accentCta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 10px 18px;
+  border-radius: var(--radius-xs);
+  background: var(--white);
+  color: var(--navy);
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.accentCta:hover {
+  background: var(--ivory);
+}

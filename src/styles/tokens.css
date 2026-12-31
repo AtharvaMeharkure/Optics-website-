@@ -1,0 +1,92 @@
+/* ─── SHYAM OPTICS Design Tokens ────────────────────────────── */
+/* 60-30-10 Colour System + 8-Point Spatial Grid + Type Pairing  */
+:root {
+  /* ─── 60% Dominant: Bright Airy Gallery Surfaces ───────────── */
+  --white: #ffffff;
+  --ivory: #faf9f6;
+  --slate-tint: #f2f5f9;
+  --slate-tint-deep: #e8eef5;
+
+  /* ─── 30% Secondary: Structural Midnight Navy ──────────────── */
+  --navy: #0d1b2a;
+  --navy-soft: #152538;
+  --navy-hover: #1c324b;
+  --navy-muted: #28415c;
+
+  /* ─── 10% Accent: Soft Cool Steel, Peacock & Sandalwood ────── */
+  --accent: #3b6082;
+  --accent-soft: #64829e;
+  --peacock: #235968;
+  --sandalwood: #9e7b47;
+  --silver: #c2ccd6;
+  --silver-light: #e3e8ee;
+  --silver-dark: #6f7c8a;
+
+  /* ─── Ink & Accessible Text Hierarchy (WCAG 2.2 AA+) ───────── */
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #52606d;
+  --on-navy: #f8fafc;
+  --on-navy-muted: #cbd5e1;
+
+  /* ─── Semantic Feedback ────────────────────────────────────── */
+  --danger: #991b1b;
+  --danger-bg: #fef2f2;
+  --success: #166534;
+  --success-bg: #f0fdf4;
+  --badge-navy: #0d1b2a;
+
+  /* ─── Borders & Glass Surfaces ─────────────────────────────── */
+  --border: #d7dee6;
+  --border-subtle: rgba(13, 27, 42, 0.08);
+  --border-on-navy: rgba(255, 255, 255, 0.14);
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-border-dark: rgba(13, 27, 42, 0.09);
+  --glass-navy: rgba(13, 27, 42, 0.46);
+  --glass-navy-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: blur(20px) saturate(160%);
+
+  /* ─── Typography Pairing (Editorial Serif + Crisp Sans) ────── */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ─── 8-Point Spatial Grid ─────────────────────────────────── */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 40px;
+  --sp-6: 48px;
+  --sp-8: 64px;
+  --sp-10: 80px;
+  --sp-12: 96px;
+  --sp-14: 112px;
+  --sp-16: 128px;
+
+  /* ─── Radii — Refined Architectural ────────────────────────── */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* ─── Soft Layered Elevation ───────────────────────────────── */
+  --shadow-subtle: 0 2px 8px rgba(13, 27, 42, 0.04), 0 8px 24px rgba(13, 27, 42, 0.04);
+  --shadow-elevated: 0 4px 12px rgba(13, 27, 42, 0.05), 0 20px 44px rgba(13, 27, 42, 0.08);
+  --shadow-glass: 0 8px 32px rgba(13, 27, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-drawer: -16px 0 48px rgba(13, 27, 42, 0.16);
+  --shadow-modal: 0 28px 72px rgba(13, 27, 42, 0.22);
+
+  /* ─── Motion ───────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 420ms;
+
+  /* ─── Layout ───────────────────────────────────────────────── */
+  --container: 1320px;
+  --header-h: 72px;
+}

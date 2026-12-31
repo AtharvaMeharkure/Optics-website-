@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calyvra — Fragrance House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b0b0d;
+    --ink-soft: #16151a;
+    --paper: #f6f1e7;
+    --paper-dim: #cfc8b6;
+    --gold: #cba35c;
+    --gold-bright: #f0d999;
+    --line: rgba(246,241,231,0.14);
+    --queen: #d9b06a;
+    --queen-deep: #7a5a28;
+    --spade: #5a5a63;
+    --spade-deep: #17171a;
+    --ace: #c9d4d8;
+    --ace-deep: #4a5a60;
+    --radius: 2px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --ink: #0b0b0d; --paper: #f6f1e7;
+    }
+  }
+  :root[data-theme="dark"] { --ink: #0b0b0d; --paper: #f6f1e7; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, .serif {
+    font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    margin: 0;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11,11,13,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 18px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .wordmark { font-family: 'Fraunces', serif; font-style: italic; font-size: 22px; letter-spacing: 0.5px; }
+  .nav-links { display: flex; gap: 34px; font-size: 14px; color: var(--paper-dim); }
+  .nav-links a:hover { color: var(--gold-bright); }
+  .cart-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--paper);
+    border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px;
+  }
+  .cart-count {
+    background: var(--gold); color: var(--ink); font-weight: 600;
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 11px;
+  }
+  .nav-toggle { display: none; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: 130px 0 90px;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; top: -240px; right: -160px;
+    width: 640px; height: 640px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(203,163,92,0.25), transparent 70%);
+    filter: blur(30px);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 60px; align-items: end;
+  }
+  .hero h1 {
+    font-size: clamp(46px, 6.4vw, 92px);
+    line-height: 1.02;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-bright); }
+  .hero-copy {
+    font-size: 16px; color: var(--paper-dim); max-width: 30ch;
+    line-height: 1.6; margin-top: 26px;
+  }
+  .hero-meta {
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+    font-size: 13px; color: var(--paper-dim); line-height: 2;
+  }
+  .hero-meta strong { color: var(--paper); font-weight: 500; }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section { padding: 90px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; gap: 24px; }
+  .section-head h2 { font-size: clamp(30px, 3.6vw, 44px); font-style: italic; }
+  .section-note { font-size: 14px; color: var(--paper-dim); max-width: 32ch; text-align: right; }
+
+  /* ---------- FRAGRANCE GRID ---------- */
+  .fragrance-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line);
+  }
+  .frag-card { background: var(--ink); padding: 0; display: flex; flex-direction: column; }
+  .frag-swatch {
+    height: 260px; position: relative; overflow: hidden;
+  }
+  .frag-swatch::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 55%);
+  }
+  .swatch-queen { background: linear-gradient(155deg, #3a2c12, var(--queen) 55%, var(--gold-bright)); }
+  .swatch-spade { background: linear-gradient(155deg, #000, var(--spade-deep) 40%, var(--spade)); }
+  .swatch-ace   { background: linear-gradient(155deg, #1b2426, var(--ace-deep) 55%, var(--ace)); }
+
+  /* card index — mimics a real playing card's corner rank/suit */
+  .card-index {
+    position: absolute; font-family: 'Fraunces', serif; font-style: italic;
+    line-height: 1; color: rgba(246,241,231,0.92); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .card-index .rank { font-size: 19px; }
+  .card-index .suit { font-size: 13px; }
+  .card-index.tl { top: 16px; left: 16px; }
+  .card-index.br { bottom: 16px; right: 16px; transform: rotate(180deg); }
+  .card-suit-mark {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 128px; color: rgba(246,241,231,0.14); pointer-events: none; z-index: 1;
+    font-family: Georgia, serif;
+  }
+
+  .frag-body { padding: 26px 26px 30px; display: flex; flex-direction: column; flex: 1; }
+  .frag-name { font-size: 24px; margin-bottom: 8px; }
+  .frag-desc { font-size: 13.5px; color: var(--paper-dim); line-height: 1.6; margin-bottom: 18px; }
+
+  .frag-notes {
+    display: flex; gap: 14px; font-size: 11.5px; color: var(--paper-dim);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 12px 0; margin-bottom: 20px;
+  }
+  .frag-notes div { flex: 1; }
+  .frag-notes span { display: block; color: var(--gold-bright); margin-bottom: 3px; font-size: 10.5px; }
+
+  .size-row { display: flex; gap: 8px; margin-bottom: 16px; }
+  .size-pill {
+    flex: 1; padding: 9px 0; text-align: center; font-size: 13px;
+    border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--paper-dim);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .size-pill.active { border-color: var(--gold); color: var(--gold-bright); }
+
+  .frag-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+  .frag-price { font-size: 20px; font-family: 'Fraunces', serif; }
+  .frag-price span { font-size: 12px; color: var(--paper-dim); margin-left: 4px; font-family: 'Inter', sans-serif; }
+  .add-btn {
+    background: var(--gold); color: var(--ink); border: none;
+    padding: 11px 20px; font-size: 13px; border-radius: 999px; cursor: pointer;
+    font-weight: 600; transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .add-btn:hover { background: var(--gold-bright); transform: translateY(-1px); }
+  .add-btn:active { transform: translateY(0); }
+
+  /* ---------- JOKER TEASER ---------- */
+  .joker-teaser { padding: 70px 0; border-bottom: 1px solid var(--line); }
+  .joker-inner {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    padding: 56px 28px; text-align: center;
+  }
+  .joker-pattern {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(203,163,92,0.06) 0, rgba(203,163,92,0.06) 1px, transparent 1px, transparent 14px),
+                       repeating-linear-gradient(-45deg, rgba(203,163,92,0.06) 0, rgba(203,163,92,0.06) 1px, transparent 1px, transparent 14px);
+    background-color: var(--ink-soft);
+  }
+  .joker-text { position: relative; z-index: 1; max-width: 46ch; }
+  .joker-suit { font-size: 30px; margin-bottom: 14px; opacity: 0.85; }
+  .joker-text h3 { font-size: 26px; font-style: italic; margin-bottom: 10px; color: var(--gold-bright); }
+  .joker-text p { font-size: 14px; color: var(--paper-dim); line-height: 1.6; margin: 0; }
+
+  /* ---------- ABOUT ---------- */
+  .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; align-items: center; }
+  .about-visual {
+    height: 380px; border-radius: 2px;
+    background: linear-gradient(160deg, var(--spade-deep), var(--ink) 45%, var(--queen-deep));
+    position: relative; overflow: hidden;
+  }
+  .about-visual::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(240,217,153,0.25), transparent 60%);
+  }
+  .about-text p { font-size: 15.5px; line-height: 1.75; color: var(--paper-dim); margin: 0 0 16px; max-width: 52ch; }
+  .about-text p:first-child { color: var(--paper); font-size: 17px; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 50px 0 34px;
+  }
+  .footer-inner { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
+  .footer-links { display: flex; gap: 26px; font-size: 13px; color: var(--paper-dim); }
+  .footer-links a:hover { color: var(--gold-bright); }
+  .footer-copy { font-size: 12px; color: var(--paper-dim); margin-top: 20px; }
+
+  /* ---------- TOAST ---------- */
+  #toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--paper); color: var(--ink); padding: 13px 22px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 500; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease; z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 30px; }
+    .hero-meta { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+    .fragrance-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 34px; }
+    .nav-links { display: none; }
+    .section-head { flex-direction: column; align-items: flex-start; }
+    .section-note { text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="wordmark">Calyvra</a>
+    <div class="nav-links">
+      <a href="#fragrances">Fragrances</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="cart-badge">
+      Bag <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <h1>A house<br><em>built like a deck.</em></h1>
+      <p class="hero-copy">Calyvra is a small fragrance house, one card at a time. A Queen, a King, an Ace — each bottle plays its own hand. Every scent is finished in two sizes, so you can try before you commit.</p>
+    </div>
+    <div class="hero-meta">
+      <div>In the deck &nbsp;<strong>03</strong></div>
+      <div>Sizes &nbsp;<strong>30ml · 60ml</strong></div>
+      <div>Starting at &nbsp;<strong>₹499</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fragrances">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The deck</h2>
+      <div class="section-note">Choose a size on each card — the price updates before you add it to your bag.</div>
+    </div>
+
+    <div class="fragrance-grid" id="fragranceGrid"></div>
+  </div>
+</section>
+
+<section class="joker-teaser">
+  <div class="wrap joker-inner">
+    <div class="joker-pattern"></div>
+    <div class="joker-text">
+      <div class="joker-suit">🃏</div>
+      <h3 class="serif">The Joker</h3>
+      <p>Our fourth card — still face down. The wild one doesn't follow the suits. Coming to the deck soon.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about-visual"></div>
+    <div class="about-text">
+      <p>Calyvra started with a simple idea: a fragrance house built like a deck of cards. Each scent plays its own card — gold for the Queen's presence, obsidian for the King's restraint, silver for the Ace's quiet edge. One more is still face down.</p>
+      <p>Every bottle is filled in small batches and finished in two sizes — a 30ml for your bag, a 60ml for your shelf. Same oil, same concentration, no compromise either way.</p>
+      <p>Free from a store shelf, we ship straight from where it's made — so what you smell in the description is what arrives at your door.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="wordmark">Calyvra</div>
+      <div class="footer-copy">A small fragrance house. Made in small batches.<br>© 2026 Calyvra. All rights reserved.</div>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:hello@calyvra.com">hello@calyvra.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">Shipping</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  const FRAGRANCES = [
+    {
+      id: 'queen',
+      name: 'Glided Queen',
+      swatch: 'swatch-queen',
+      rank: 'Q', suit: '♥', suitMark: '♥',
+      desc: 'Champagne gold amber, warmed by vanilla and a hush of jasmine.',
+      notes: { top: 'Bergamot, Pink Pepper', heart: 'Jasmine, Vanilla', base: 'Amber, Sandalwood' }
+    },
+    {
+      id: 'spade',
+      name: 'King of Spade',
+      swatch: 'swatch-spade',
+      rank: 'K', suit: '♠', suitMark: '♠',
+      desc: 'Dark oud and leather, cut with black pepper and smoke.',
+      notes: { top: 'Black Pepper, Cardamom', heart: 'Leather, Oud', base: 'Vetiver, Tobacco' }
+    },
+    {
+      id: 'ace',
+      name: 'Silver Ace',
+      swatch: 'swatch-ace',
+      rank: 'A', suit: '♦', suitMark: '♦',
+      desc: 'Cool platinum musk, cut with citrus and grey cedar.',
+      notes: { top: 'Bergamot, Steel Mint', heart: 'Musk, Iris', base: 'Grey Cedar, Ambroxan' }
+    }
+  ];
+
+  const PRICES = { '30ml': 499, '60ml': 899 };
+  let cartCount = 0;
+
+  const grid = document.getElementById('fragranceGrid');
+
+  FRAGRANCES.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'frag-card';
+    card.innerHTML = `
+      <div class="frag-swatch ${f.swatch}">
+        <div class="card-index tl"><span class="rank">${f.rank}</span><span class="suit">${f.suit}</span></div>
+        <div class="card-suit-mark">${f.suitMark}</div>
+        <div class="card-index br"><span class="rank">${f.rank}</span><span class="suit">${f.suit}</span></div>
+      </div>
+      <div class="frag-body">
+        <h3 class="frag-name serif">${f.name}</h3>
+        <p class="frag-desc">${f.desc}</p>
+        <div class="frag-notes">
+          <div><span>Top</span>${f.notes.top}</div>
+          <div><span>Heart</span>${f.notes.heart}</div>
+          <div><span>Base</span>${f.notes.base}</div>
+        </div>
+        <div class="size-row" data-id="${f.id}">
+          <button class="size-pill active" data-size="30ml">30ml</button>
+          <button class="size-pill" data-size="60ml">60ml</button>
+        </div>
+        <div class="frag-footer">
+          <div class="frag-price" id="price-${f.id}">₹499<span>/ 30ml</span></div>
+          <button class="add-btn" data-id="${f.id}" data-name="${f.name}">Add to bag</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // size toggle logic
+  grid.addEventListener('click', (e) => {
+    const pill = e.target.closest('.size-pill');
+    if (pill) {
+      const row = pill.parentElement;
+      const id = row.dataset.id;
+      row.querySelectorAll('.size-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const size = pill.dataset.size;
+      const priceEl = document.getElementById('price-' + id);
+      priceEl.innerHTML = '₹' + PRICES[size] + '<span>/ ' + size + '</span>';
+      return;
+    }
+
+    const btn = e.target.closest('.add-btn');
+    if (btn) {
+      const id = btn.dataset.id;
+      const name = btn.dataset.name;
+      const activePill = grid.querySelector('.size-row[data-id="' + id + '"] .size-pill.active');
+      const size = activePill ? activePill.dataset.size : '30ml';
+      cartCount += 1;
+      document.getElementById('cartCount').textContent = cartCount;
+      showToast('Added ' + name + ' · ' + size + ' to your bag');
+    }
+  });
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+</script>
+
+</body>
+</html>

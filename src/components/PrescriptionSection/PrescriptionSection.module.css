@@ -1,0 +1,586 @@
+.container {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.header {
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--navy);
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stepLegend {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+/* ─── Option Cards ───────────────────────────────────────────── */
+.optionGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.optionCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px 12px 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.optionCard:hover {
+  border-color: var(--silver-dark);
+}
+
+.optionCardActive {
+  border-color: var(--navy);
+  background: var(--slate-tint);
+}
+
+.radioInput {
+  position: absolute;
+  left: 14px;
+  top: 15px;
+  accent-color: var(--navy);
+}
+
+.optionTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.optionDesc {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ─── Info Panel (Eye Test Needed) ───────────────────────────── */
+.infoPanel {
+  padding: 16px;
+  background: var(--ivory);
+  border-left: 3px solid var(--navy);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.infoTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.infoText {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* ─── Lens Type Selector ─────────────────────────────────────── */
+.lensGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 520px) {
+  .lensGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.lensCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px 10px 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.lensCardActive {
+  border-color: var(--navy);
+  background: var(--slate-tint);
+}
+
+.lensCard .radioInput {
+  left: 11px;
+  top: 12px;
+}
+
+.lensLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.lensDesc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.subtleNote {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* ─── Method Tabs ────────────────────────────────────────────── */
+.entryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.methodTabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--slate-tint);
+  border-radius: var(--radius-xs);
+}
+
+.methodTab {
+  flex: 1;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.methodTabActive {
+  background: var(--navy);
+  color: var(--white);
+}
+
+/* ─── Manual Table (Desktop) ─────────────────────────────────── */
+.manualWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.odOsLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  padding: 8px 12px;
+  background: var(--ivory);
+  border-radius: var(--radius-xs);
+}
+
+.desktopTableWrap {
+  display: none;
+}
+
+@media (min-width: 680px) {
+  .desktopTableWrap {
+    display: block;
+  }
+}
+
+.rxTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rxTable th,
+.rxTable td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  text-align: left;
+}
+
+.rxTable thead th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--slate-tint);
+}
+
+.rxTable tbody th {
+  width: 32%;
+}
+
+.paramName {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.paramHint {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.input:disabled {
+  background: var(--slate-tint);
+  color: var(--silver-dark);
+  cursor: not-allowed;
+}
+
+.inputError {
+  border-color: var(--danger);
+}
+
+.checkboxRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.checkboxRow input {
+  accent-color: var(--navy);
+}
+
+.fieldError {
+  display: block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--danger);
+  line-height: 1.35;
+}
+
+/* ─── Mobile Eye Cards (<680px, no horizontal scrolling) ─────── */
+.mobileEyeCards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .mobileEyeCards {
+    display: none;
+  }
+}
+
+.eyeCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 14px;
+  background: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eyeCardTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mobileField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobileField label:first-child {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ─── PD Box ─────────────────────────────────────────────────── */
+.pdBox {
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--ivory);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pdToggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.pdToggleBtn {
+  padding: 6px 12px;
+  border: none;
+  background: var(--white);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pdToggleActive {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.pdSingle {
+  max-width: 280px;
+}
+
+.pdSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.miniLabel {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+/* ─── Upload Panel ───────────────────────────────────────────── */
+.uploadWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dropZone {
+  border: 1.5px dashed var(--silver-dark);
+  border-radius: var(--radius-xs);
+  background: var(--ivory);
+  padding: 28px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dropTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.dropHint {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.uploadedCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--ivory);
+}
+
+.previewImg {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.pdfBadge {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-xs);
+  background: var(--navy);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uploadedMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.uploadedName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uploadedSize {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.uploadedActions {
+  display: flex;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.linkBtn,
+.removeBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.linkBtn {
+  color: var(--navy);
+}
+
+.removeBtn {
+  color: var(--danger);
+}
+
+/* ─── Safety Banner ──────────────────────────────────────────── */
+.safetyBox {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--slate-tint);
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.safetyIcon {
+  color: var(--navy);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── Collapsible Help Section ───────────────────────────────── */
+.helpDetails {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background: var(--white);
+}
+
+.helpSummary {
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.helpBody {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.helpList {
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.helpList dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.helpList dd {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}

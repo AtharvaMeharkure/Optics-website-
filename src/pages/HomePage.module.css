@@ -1,0 +1,79 @@
+.featuredSection {
+  position: relative;
+  background: var(--ivory);
+  padding: var(--sp-12) 0;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .featuredSection {
+    padding: var(--sp-14) 0;
+  }
+}
+
+@keyframes floatRing3D {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(24px, -28px, 0) rotate(12deg);
+  }
+}
+
+@keyframes floatOrb3D {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-20px, 22px, 0) scale(1.08);
+  }
+}
+
+.greyRing {
+  position: absolute;
+  bottom: -140px;
+  left: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 48px solid rgba(194, 204, 214, 0.3);
+  pointer-events: none;
+  animation: floatRing3D 16s ease-in-out infinite;
+}
+
+.greyOrb {
+  position: absolute;
+  top: 40px;
+  right: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(194, 204, 214, 0.34), transparent 72%);
+  pointer-events: none;
+  animation: floatOrb3D 13s ease-in-out infinite;
+}
+
+.featuredInner {
+  position: relative;
+  z-index: 1;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 600px) {
+  .productGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .productGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
