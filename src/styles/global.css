@@ -8,18 +8,23 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--ivory);
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-  padding-bottom: 84px;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 768px) {
@@ -79,6 +84,23 @@ textarea {
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* 16px minimum prevents iOS Safari auto-zooming on input focus */
+input,
+select,
+textarea {
+  font-size: 16px;
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3,
+p,
+a {
+  overflow-wrap: anywhere;
 }
 
 button:disabled {
@@ -110,23 +132,24 @@ button:disabled {
   outline-offset: 2px;
 }
 
-/* ─── 8-Point Container ─────────────────────────────────────── */
+/* ─── Safe-Area Fluid Container ─────────────────────────────── */
 .wrap {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 var(--sp-2);
+  padding-inline: max(clamp(14px, 4vw, 24px), env(safe-area-inset-left, 0px))
+    max(clamp(14px, 4vw, 24px), env(safe-area-inset-right, 0px));
 }
 
 @media (min-width: 768px) {
   .wrap {
-    padding: 0 var(--sp-5);
+    padding-inline: var(--sp-5);
   }
 }
 
 @media (min-width: 1200px) {
   .wrap {
-    padding: 0 var(--sp-6);
+    padding-inline: var(--sp-6);
   }
 }
 

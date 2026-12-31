@@ -12,25 +12,32 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: 70svh;
+  min-height: min(70dvh, 540px);
   background: var(--navy);
   color: var(--white);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  padding-top: calc(var(--header-h) + var(--sp-2));
+  padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + var(--sp-2));
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-bottom: var(--sp-4);
+  }
 }
 
 @media (min-width: 768px) {
   .hero {
-    min-height: 84svh;
+    min-height: 84dvh;
     padding-top: calc(var(--header-h) + var(--sp-5));
   }
 }
 
 @media (min-width: 960px) {
   .hero {
-    min-height: 92svh;
+    min-height: 92dvh;
     align-items: center;
   }
 }

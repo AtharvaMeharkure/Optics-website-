@@ -54,6 +54,8 @@
   display: flex;
   gap: 8px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 18px;
@@ -61,6 +63,7 @@
 }
 
 .tab {
+  scroll-snap-align: start;
   padding: 10px 18px;
   background: var(--white);
   color: var(--ink-secondary);

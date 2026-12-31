@@ -5,8 +5,10 @@
   left: 0;
   right: 0;
   z-index: 120;
-  height: var(--header-h);
-  padding: 0 var(--sp-2);
+  height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-inline: max(12px, env(safe-area-inset-left, 0px))
+    max(12px, env(safe-area-inset-right, 0px));
   display: flex;
   align-items: center;
   pointer-events: none;

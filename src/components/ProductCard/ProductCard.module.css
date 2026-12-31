@@ -341,9 +341,9 @@
 }
 
 .addBtn {
-  min-height: 36px;
-  min-width: 102px;
-  padding: 8px 14px;
+  min-height: 44px;
+  min-width: 108px;
+  padding: 10px 16px;
   background: var(--navy);
   color: var(--white);
   border: 1px solid var(--navy);
@@ -353,6 +353,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+  touch-action: manipulation;
   display: inline-flex;
   align-items: center;
   justify-content: center;
