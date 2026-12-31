@@ -1,4 +1,4 @@
-[Calyvra](#)
+﻿[Shyam Optics](#)
 
 [Fragrances](#fragrances) [About](#about) [Contact](#contact)
 
@@ -6,7 +6,7 @@ Bag 0
 
 # A house *built like a deck.*
 
-Calyvra is a small fragrance house, one card at a time. A Queen, a King, an Ace — each bottle plays its own hand. Every scent is finished in two sizes, so you can try before you commit.
+Shyam Optics is a small fragrance house, one card at a time. A Queen, a King, an Ace — each bottle plays its own hand. Every scent is finished in two sizes, so you can try before you commit.
 
 In the deck **03**
 
@@ -24,15 +24,15 @@ Choose a size on each card — the price updates before you add it to your bag.
 
 Our fourth card — still face down. The wild one doesn't follow the suits. Coming to the deck soon.
 
-Calyvra started with a simple idea: a fragrance house built like a deck of cards. Each scent plays its own card — gold for the Queen's presence, obsidian for the King's restraint, silver for the Ace's quiet edge. One more is still face down.
+Shyam Optics started with a simple idea: a fragrance house built like a deck of cards. Each scent plays its own card — gold for the Queen's presence, obsidian for the King's restraint, silver for the Ace's quiet edge. One more is still face down.
 
 Every bottle is filled in small batches and finished in two sizes — a 30ml for your bag, a 60ml for your shelf. Same oil, same concentration, no compromise either way.
 
 Free from a store shelf, we ship straight from where it's made — so what you smell in the description is what arrives at your door.
 
-Calyvra
+Shyam Optics
 
 A small fragrance house. Made in small batches.\
-© 2026 Calyvra. All rights reserved.
+© 2026 Shyam Optics. All rights reserved.
 
-[hello@calyvra.com](mailto:hello@calyvra.com) [Instagram](#) [Shipping](#)
+[hello@Shyam Optics.com](mailto:hello@Shyam Optics.com) [Instagram](#) [Shipping](#)
