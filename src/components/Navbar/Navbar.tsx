@@ -82,11 +82,11 @@ export function Navbar({
           href="#/"
           className={styles.logo}
           onClick={(e) => handleLinkClick(e, 'home')}
-          aria-label="SHREE SHYAM OPTICS — Home"
+          aria-label="RADHE OPTICS — Home"
         >
           <BrandMark className={styles.logoMark} />
           <span className={styles.logoText}>
-            SHREE SHYAM <span className={styles.logoSub}>OPTICS</span>
+            RADHE <span className={styles.logoSub}>OPTICS</span>
           </span>
         </a>
 
@@ -196,7 +196,7 @@ export function Navbar({
         >
           <div className={styles.mobileHeader}>
             <span className={styles.logoText}>
-              SHREE SHYAM <span className={styles.logoSub}>OPTICS</span>
+              RADHE <span className={styles.logoSub}>OPTICS</span>
             </span>
             <button
               type="button"

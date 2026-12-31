@@ -1,4 +1,4 @@
-﻿[Shyam Optics](#)
+[Radhe Optics](#)
 
 [Fragrances](#fragrances) [About](#about) [Contact](#contact)
 
@@ -6,7 +6,7 @@ Bag 0
 
 # A house *built like a deck.*
 
-Shyam Optics is a small fragrance house, one card at a time. A Queen, a King, an Ace — each bottle plays its own hand. Every scent is finished in two sizes, so you can try before you commit.
+Radhe Optics is a small fragrance house, one card at a time. A Queen, a King, an Ace — each bottle plays its own hand. Every scent is finished in two sizes, so you can try before you commit.
 
 In the deck **03**
 
@@ -24,15 +24,15 @@ Choose a size on each card — the price updates before you add it to your bag.
 
 Our fourth card — still face down. The wild one doesn't follow the suits. Coming to the deck soon.
 
-Shyam Optics started with a simple idea: a fragrance house built like a deck of cards. Each scent plays its own card — gold for the Queen's presence, obsidian for the King's restraint, silver for the Ace's quiet edge. One more is still face down.
+Radhe Optics started with a simple idea: a fragrance house built like a deck of cards. Each scent plays its own card — gold for the Queen's presence, obsidian for the King's restraint, silver for the Ace's quiet edge. One more is still face down.
 
 Every bottle is filled in small batches and finished in two sizes — a 30ml for your bag, a 60ml for your shelf. Same oil, same concentration, no compromise either way.
 
 Free from a store shelf, we ship straight from where it's made — so what you smell in the description is what arrives at your door.
 
-Shyam Optics
+Radhe Optics
 
 A small fragrance house. Made in small batches.\
-© 2026 Shyam Optics. All rights reserved.
+© 2026 Radhe Optics. All rights reserved.
 
-[hello@Shyam Optics.com](mailto:hello@Shyam Optics.com) [Instagram](#) [Shipping](#)
+[hello@Radhe Optics.com](mailto:hello@Radhe Optics.com) [Instagram](#) [Shipping](#)

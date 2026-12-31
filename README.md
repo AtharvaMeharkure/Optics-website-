@@ -1,4 +1,4 @@
-# SHREE SHYAM OPTICS
+# RADHE OPTICS
 
 Modern optical retail e-commerce storefront built with **React**, **Vite**, **TypeScript**, **CSS Modules**, and **Vitest**.
 

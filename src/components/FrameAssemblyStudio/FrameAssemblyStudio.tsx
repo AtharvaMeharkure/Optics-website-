@@ -23,7 +23,7 @@ export function FrameAssemblyStudio({ onNavigate }: FrameAssemblyStudioProps) {
         <div className={styles.frameCard}>
           <iframe
             src="/assembly-studio.html"
-            title="SHREE SHYAM OPTICS Interactive 3D Eyeglass Frame Assembly Studio"
+            title="RADHE OPTICS Interactive 3D Eyeglass Frame Assembly Studio"
             className={styles.iframe}
             loading="lazy"
             allow="accelerometer; gyroscope"

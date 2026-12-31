@@ -90,10 +90,10 @@ export function Footer({ onNavigate, onShowToast }: FooterProps) {
             href="#/"
             className={styles.logo}
             onClick={(e) => handleLink(e, { page: 'home' })}
-            aria-label="SHREE SHYAM OPTICS — Home"
+            aria-label="RADHE OPTICS — Home"
           >
             <BrandMark />
-            <span className={styles.logoText}>SHREE SHYAM OPTICS</span>
+            <span className={styles.logoText}>RADHE OPTICS</span>
           </a>
           <p className={styles.brandDesc}>
             Modern optical retail bringing together everyday clarity, considered frame design, and
@@ -101,7 +101,7 @@ export function Footer({ onNavigate, onShowToast }: FooterProps) {
           </p>
           <p className={styles.blessingLine}>
             <MorPankhMark width={16} height={16} />
-            <span>Guided by faith, crafted with care — Jai Shree Shyam.</span>
+            <span>Guided by faith, crafted with care — Jai Shree Radhe.</span>
           </p>
           <p className={styles.demoNote}>
             Storefront preview featuring demonstration products and placeholder contact details.
@@ -192,7 +192,7 @@ export function Footer({ onNavigate, onShowToast }: FooterProps) {
       {/* Bottom Legal Bar */}
       <div className={styles.bottomBar}>
         <div className={`wrap ${styles.bottomInner}`}>
-          <p>© {new Date().getFullYear()} SHREE SHYAM OPTICS. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} RADHE OPTICS. All rights reserved.</p>
           <div className={styles.legalLinks}>
             <a
               href="#/contact"

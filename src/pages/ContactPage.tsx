@@ -40,7 +40,7 @@ export function ContactPage() {
           <h2>Store Information (Placeholder)</h2>
           <p>
             Official store address, business phone number, operating hours, and social handles are
-            intentionally left as placeholders until finalized by SHREE SHYAM OPTICS.
+            intentionally left as placeholders until finalized by RADHE OPTICS.
           </p>
           <dl className={styles.infoList}>
             <div>

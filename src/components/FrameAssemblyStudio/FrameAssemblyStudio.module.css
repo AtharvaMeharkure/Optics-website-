@@ -14,13 +14,20 @@
 .frameCard {
   position: relative;
   width: 100%;
-  height: clamp(520px, 70vh, 700px);
-  padding: 10px;
+  height: clamp(420px, 62vh, 700px);
+  padding: 8px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--white);
   border: 1px solid rgba(13, 27, 42, 0.08);
   box-shadow: 0 24px 60px rgba(13, 27, 42, 0.08), 0 4px 16px rgba(13, 27, 42, 0.03);
+}
+
+@media (min-width: 768px) {
+  .frameCard {
+    height: clamp(520px, 70vh, 700px);
+    padding: 10px;
+  }
 }
 
 .iframe {

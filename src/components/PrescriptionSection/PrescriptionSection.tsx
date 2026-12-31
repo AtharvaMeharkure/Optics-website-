@@ -238,7 +238,7 @@ export function PrescriptionSection({
           <p className={styles.infoTitle}>Professional Eye Exam Recommended</p>
           <p className={styles.infoText}>
             Online appointment booking is not currently enabled on this preview storefront. Please
-            consult a qualified optometrist or reach out to SHREE SHYAM OPTICS through our contact
+            consult a qualified optometrist or reach out to RADHE OPTICS through our contact
             page for guidance before finalizing prescription lenses.
           </p>
           <button type="button" className="btn-secondary" onClick={onContactClick}>

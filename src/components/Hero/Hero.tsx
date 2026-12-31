@@ -97,7 +97,7 @@ export function Hero({ onNavigate }: HeroProps) {
             opacity: Math.max(0.28, 1 - depth.scroll * 0.72),
           }}
         >
-          <span className={styles.eyebrow}>|| श्री श्याम || · SHREE SHYAM OPTICS</span>
+          <span className={styles.eyebrow}>|| श्री राधे || · RADHE OPTICS</span>
           <h1 id="hero-heading" className={styles.heading}>
             See the world.
             <br />

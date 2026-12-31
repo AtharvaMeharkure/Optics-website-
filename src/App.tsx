@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AccountModal } from './components/AccountModal/AccountModal';
 import { CartDrawer } from './components/CartDrawer/CartDrawer';
 import { Footer } from './components/Footer/Footer';
+import { MobileBottomNav } from './components/MobileBottomNav/MobileBottomNav';
 import { Navbar } from './components/Navbar/Navbar';
 import { QuickViewModal } from './components/QuickViewModal/QuickViewModal';
 import { SearchOverlay } from './components/SearchOverlay/SearchOverlay';
@@ -31,15 +32,15 @@ function AppShell() {
   /* Dynamic SEO page titles per route */
   useEffect(() => {
     const titles: Record<string, string> = {
-      home: 'SHREE SHYAM OPTICS — Modern Eyewear & Optical Boutique',
-      eyeglasses: 'Eyeglasses | SHREE SHYAM OPTICS',
-      sunglasses: 'Sunglasses | SHREE SHYAM OPTICS',
-      'contact-lenses': 'Contact Lenses | SHREE SHYAM OPTICS',
-      shop: 'All Eyewear & Lenses | SHREE SHYAM OPTICS',
-      product: 'Product Details | SHREE SHYAM OPTICS',
-      about: 'About Us | SHREE SHYAM OPTICS',
-      contact: 'Contact | SHREE SHYAM OPTICS',
-      wishlist: 'Saved Wishlist | SHREE SHYAM OPTICS',
+      home: 'RADHE OPTICS — Modern Eyewear & Optical Boutique',
+      eyeglasses: 'Eyeglasses | RADHE OPTICS',
+      sunglasses: 'Sunglasses | RADHE OPTICS',
+      'contact-lenses': 'Contact Lenses | RADHE OPTICS',
+      shop: 'All Eyewear & Lenses | RADHE OPTICS',
+      product: 'Product Details | RADHE OPTICS',
+      about: 'About Us | RADHE OPTICS',
+      contact: 'Contact | RADHE OPTICS',
+      wishlist: 'Saved Wishlist | RADHE OPTICS',
     };
     document.title = titles[route.page] ?? titles.home;
   }, [route.page]);
@@ -163,6 +164,8 @@ function AppShell() {
       </main>
 
       <Footer onNavigate={navigate} onShowToast={showToast} />
+
+      <MobileBottomNav currentPage={route.page} onNavigate={navigate} />
 
       <CartDrawer onNavigate={navigate} onShowToast={showToast} />
 

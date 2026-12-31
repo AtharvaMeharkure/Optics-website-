@@ -25,7 +25,7 @@ const CATEGORY_INFO: Record<ProductCategory | 'all', { title: string; subtitle: 
   all: {
     title: 'All Eyewear & Lenses',
     subtitle:
-      'Browse the complete SHREE SHYAM OPTICS sample catalogue — optical frames, sunglasses, and contact lenses.',
+      'Browse the complete RADHE OPTICS sample catalogue — optical frames, sunglasses, and contact lenses.',
   },
   eyeglasses: {
     title: 'Eyeglasses',
