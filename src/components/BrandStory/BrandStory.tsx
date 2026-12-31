@@ -23,13 +23,13 @@ export function BrandStory({ onNavigate, compact = false }: BrandStoryProps) {
         <div className={styles.content}>
           <span className={styles.eyebrow}>
             <MorPankhMark width={15} height={15} />
-            || श्री राधे || · Our Story
+            || श्री श्याम || · Our Story
           </span>
           <h2 id="story-heading" className={styles.heading}>
             MORE THAN JUST EYEWEAR.
           </h2>
           <p className={styles.lead}>
-            RADHE OPTICS is a modern optical destination where clear vision, lasting comfort,
+            SHREE SHYAM OPTICS is a modern optical destination where clear vision, lasting comfort,
             and personal style come together in quiet harmony and devotion to honest service.
           </p>
           <p className={styles.body}>

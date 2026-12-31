@@ -4,7 +4,7 @@ import type { PrescriptionConfig } from '../types/prescription';
 import type { CartItem } from '../types/product';
 import { buildCartLineId } from '../utils/prescriptionValidation';
 
-const STORAGE_KEY = 'radhe_optics_cart_v2';
+const STORAGE_KEY = 'shree_shyam_optics_cart_v2';
 
 /* ─── State & Reducer (exported for unit tests) ─────────────── */
 export interface CartState {

@@ -25,9 +25,9 @@ function renderNavbar() {
 }
 
 describe('Navbar', () => {
-  it('renders RADHE OPTICS brand mark and navigation links', () => {
+  it('renders SHREE SHYAM OPTICS brand mark and navigation links', () => {
     renderNavbar();
-    expect(screen.getByRole('link', { name: /radhe optics/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /shree shyam optics/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Eyeglasses' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Sunglasses' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Contact Lenses' })).toBeInTheDocument();

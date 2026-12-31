@@ -45,7 +45,6 @@ export function Hero({ onNavigate }: HeroProps) {
       {/* Crisp Side-Anchored Foreground Copy */}
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.content}>
-          <span className={styles.eyebrow}>|| श्री राधे || · RADHE OPTICS</span>
           <h1 id="hero-heading" className={styles.heading}>
             See the world.
             <br />

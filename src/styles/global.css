@@ -153,6 +153,12 @@ button:disabled {
   }
 }
 
+@media (min-width: 1440px) {
+  .wrap {
+    max-width: 1380px;
+  }
+}
+
 /* ─── Screen Reader Only ────────────────────────────────────── */
 .sr-only {
   position: absolute;

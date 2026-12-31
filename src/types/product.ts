@@ -1,4 +1,4 @@
-/* ─── RADHE OPTICS Domain Types ─────────────────────────────── */
+/* ─── SHREE SHYAM OPTICS Domain Types ─────────────────────────────── */
 
 export type ProductCategory = 'eyeglasses' | 'sunglasses' | 'contact-lenses';
 

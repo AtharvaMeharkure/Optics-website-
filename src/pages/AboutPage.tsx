@@ -8,7 +8,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: RouteState) => v
     <div className={styles.page}>
       <div className={styles.banner}>
         <div className="wrap">
-          <h1 className={styles.title}>About RADHE OPTICS</h1>
+          <h1 className={styles.title}>About SHREE SHYAM OPTICS</h1>
           <p className={styles.subtitle}>
             A modern optical boutique rooted in clarity, comfort, and timeless personal expression.
           </p>

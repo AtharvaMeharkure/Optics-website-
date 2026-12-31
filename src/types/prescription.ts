@@ -1,4 +1,4 @@
-/* ─── RADHE OPTICS Prescription Domain Types ────────────────── */
+/* ─── SHREE SHYAM OPTICS Prescription Domain Types ────────────────── */
 
 export type PrescriptionOption = 'have-prescription' | 'need-eye-test' | 'frame-only';
 

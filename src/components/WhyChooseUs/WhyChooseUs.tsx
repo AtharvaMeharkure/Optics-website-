@@ -18,7 +18,7 @@ export function WhyChooseUs() {
         <SectionHead
           headingId="why-heading"
           eyebrow="Our Standard"
-          title="Why Choose Radhe Optics?"
+          title="Why Choose Shree Shyam Optics?"
           subtitle="Thoughtful optical retail built on lasting materials, transparent specifications, and attentive customer guidance."
         />
 

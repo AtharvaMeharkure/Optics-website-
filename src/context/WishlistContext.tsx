@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
-const STORAGE_KEY = 'radhe_optics_wishlist_v1';
+const STORAGE_KEY = 'shree_shyam_optics_wishlist_v1';
 
 function loadInitialWishlist(): string[] {
   if (typeof window === 'undefined') return [];
